@@ -165,3 +165,54 @@ func TestTwoPanicsInDifferentFunctionsDoNotCollide(t *testing.T) {
 		t.Errorf("distinct panics share a fingerprint: %q", a.Key)
 	}
 }
+
+func TestTopUserFrameFunctionNames(t *testing.T) {
+	// FP-044: the name is the symbol within its package, and a method on a
+	// pointer receiver is named like one on a value receiver. Frame lines are
+	// the shapes runtime/debug.Stack() prints.
+	cases := []struct {
+		name string
+		line string
+		want string
+	}{
+		{"plain function", "github.com/acme/proj/src/db.FindByID(0x14000112000)", "FindByID"},
+		{"closure", "main.handler.func1(...)", "handler.func1"},
+		{"value receiver", "github.com/acme/proj/src/db.Store.Find({0x1400011c000?}, 0x2?)", "Store.Find"},
+		{"pointer receiver", "github.com/acme/proj/src/db.(*Store).Find(0x14000112000?, 0x76?)", "Store.Find"},
+		{"closure in a pointer-receiver method", "main.(*Server).handle.func1(...)", "Server.handle.func1"},
+		{"inlined closure with the receiver mid-name", "main.main.(*Server).nested.func2.1()", "main.Server.nested.func2.1"},
+		{"generic pointer receiver", "main.(*Box[...]).Get(0x14000104e98?)", "Box[...].Get"},
+		{"generic value receiver", "main.Box[...].Get(0x14000104e98?)", "Box[...].Get"},
+		{"generic function", "main.Map[...](0x14000104e98?)", "Map[...]"},
+		{"type argument with a package path", "main.(*Box[github.com/acme/x.T]).Get(0x14000104e98?)", "Box[github.com/acme/x.T].Get"},
+		{"goroutine creator", "created by github.com/acme/proj/src/db.start in goroutine 37", "start"},
+		{"goroutine creator on a pointer receiver", "created by main.(*Worker).spawn in goroutine 37", "Worker.spawn"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			stack := "goroutine 42 [running]:\n" + tc.line + "\n\t/Users/dev/proj/src/db/store.go:12 +0x1c\n"
+			_, fn, ok := restless.TopUserFrame(stack)
+			if !ok {
+				t.Fatal("no frame found")
+			}
+			if fn != tc.want {
+				t.Errorf("fn = %q, want %q", fn, tc.want)
+			}
+		})
+	}
+}
+
+func TestPointerReceiverMethodsInOneFileDoNotCollide(t *testing.T) {
+	stack := func(method string) string {
+		return "goroutine 42 [running]:\ngithub.com/acme/proj/src/db.(*Store)." + method +
+			"(0x14000112000)\n\t/Users/dev/proj/src/db/store.go:12 +0x1c\n"
+	}
+	a := restless.ComputeFingerprint(restless.CapturedError{Status: 500, Route: "/users", StackTrace: stack("Find")})
+	b := restless.ComputeFingerprint(restless.CapturedError{Status: 500, Route: "/users", StackTrace: stack("Delete")})
+	if a.Key != "500:src/db/store.go:Store.Find" {
+		t.Errorf("key = %q, want 500:src/db/store.go:Store.Find", a.Key)
+	}
+	if a.Key == b.Key {
+		t.Errorf("distinct methods share a fingerprint: %q", a.Key)
+	}
+}

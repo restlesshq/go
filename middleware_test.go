@@ -405,6 +405,42 @@ func frobnicate() {
 	panic("the widget frobnicator is on fire")
 }
 
+func TestPanicInPointerReceiverMethodIsNamed(t *testing.T) {
+	client, drain := newTestClient(t, `{}`)
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /crash", (&crashServer{}).handle)
+	srv := httptest.NewServer(client.Middleware()(mux))
+	defer srv.Close()
+
+	resp, err := http.Get(srv.URL + "/crash")
+	if err == nil {
+		resp.Body.Close()
+	}
+
+	client.Flush()
+	entries := drain()
+	if len(entries) != 1 {
+		t.Fatalf("a panic produced %d logs, want 1", len(entries))
+	}
+	fp, ok := entries[0]["errorFingerprint"].(map[string]any)
+	if !ok {
+		t.Fatal("no fingerprint on the panic log")
+	}
+	// A real debug.Stack() from this toolchain, so a frame shape the table in
+	// stack_test.go does not list still fails here.
+	key, _ := fp["key"].(string)
+	if !strings.HasSuffix(key, ":crashServer.handle") {
+		t.Errorf("key = %q, want it to end with :crashServer.handle", key)
+	}
+}
+
+type crashServer struct{}
+
+func (s *crashServer) handle(w http.ResponseWriter, r *http.Request) {
+	panic("the pointer receiver is on fire")
+}
+
 func TestSetupPanicDoesNotBreakTheRequest(t *testing.T) {
 	// SAFETY-002: a broken callback must not reach handler code.
 	client, _ := newTestClient(t, `{}`)
