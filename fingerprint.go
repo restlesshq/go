@@ -288,23 +288,60 @@ func skipFrameFile(file string) bool {
 
 // funcName reduces a Go stack function line to the symbol within its
 // package: "github.com/acme/proj/db.FindByID(0x...)" becomes "FindByID",
-// "main.handler.func1" becomes "handler.func1".
+// "main.handler.func1(...)" becomes "handler.func1", and a method on a
+// pointer receiver, "db.(*Store).Find(0x...)", becomes "Store.Find", the
+// same name a value receiver gets.
 //
 // Taking only the text after the LAST dot looked right until a closure
 // appeared: "Middleware.func1.1" reduced to "1", which is not a function
 // name and groups nothing usefully.
 func funcName(line string) string {
-	name := line
-	if idx := strings.Index(name, "("); idx != -1 && !strings.HasPrefix(name, "(") {
+	// A goroutine's last frame reads "created by pkg.Fn in goroutine 7". The
+	// goroutine id differs on every request, so it must not reach the key.
+	name := strings.TrimPrefix(line, "created by ")
+	if idx := strings.Index(name, " in goroutine "); idx != -1 {
 		name = name[:idx]
 	}
-	if idx := strings.LastIndex(name, "/"); idx != -1 {
+	// The argument list is the LAST parenthesised group. A pointer receiver
+	// puts an earlier one inside the name, and arguments print as hex words,
+	// "{...}" and "...", which never contain a parenthesis.
+	if strings.HasSuffix(name, ")") {
+		if idx := strings.LastIndex(name, "("); idx != -1 {
+			name = name[:idx]
+		}
+	}
+	// The package path ends before any type arguments, which can hold a
+	// path of their own: "main.(*Box[github.com/acme/x.T]).Get".
+	path := name
+	if idx := strings.Index(path, "["); idx != -1 {
+		path = path[:idx]
+	}
+	if idx := strings.LastIndex(path, "/"); idx != -1 {
 		name = name[idx+1:] // drop the package path
 	}
 	if idx := strings.Index(name, "."); idx != -1 {
 		name = name[idx+1:] // drop the package name
 	}
-	return strings.TrimSuffix(name, "(...)")
+	return unwrapPointerReceivers(name)
+}
+
+// unwrapPointerReceivers rewrites each "(*T)" in a function name as "T".
+//
+// The receiver is not always at the start: a closure the compiler inlined
+// is prefixed with its caller, as in "main.(*Server).handle.func1.1".
+func unwrapPointerReceivers(name string) string {
+	for {
+		start := strings.Index(name, "(*")
+		if start == -1 {
+			return name
+		}
+		end := strings.Index(name[start:], ")")
+		if end == -1 {
+			return name
+		}
+		end += start
+		name = name[:start] + name[start+2:end] + name[end+1:]
+	}
 }
 
 func skipFrameFunc(fn string) bool {
