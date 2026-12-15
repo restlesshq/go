@@ -35,6 +35,7 @@ jobs:
       # vectors in-process. A Go developer gets a contract failure without
       # needing Node installed.
       - run: go test -race ./...
+        timeout-minutes: 10
 
   conformance:
     name: conformance harness
