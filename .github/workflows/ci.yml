@@ -34,7 +34,11 @@ jobs:
       # Includes vectors_test.go, which replays the vendored conformance
       # vectors in-process. A Go developer gets a contract failure without
       # needing Node installed.
+      #
+      # Capped so a hung test fails the job instead of burning Actions
+      # minutes until GitHub's 6-hour default kills it.
       - run: go test -race ./...
+        timeout-minutes: 10
 
   conformance:
     name: conformance harness
