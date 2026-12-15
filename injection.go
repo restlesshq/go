@@ -52,8 +52,8 @@ type DebugInjection struct {
 func DebugHeaders(requestID, prefix, portalURL string) map[string]string {
 	display := FormatRequestID(requestID, prefix)
 	out := map[string]string{
-		"x-debug":        "npx api debug " + display,
-		"x-api-feedback": "npx api feedback " + display,
+		"x-debug":        "npx restless debug " + display,
+		"x-api-feedback": "npx restless feedback " + display,
 	}
 	if portalURL != "" {
 		out["x-log-url"] = portalURL + "/logs/" + requestID

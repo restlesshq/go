@@ -209,7 +209,7 @@ func TestInjectionAndRecoveryRoundTrip(t *testing.T) {
 	if coldResp.Header.Get("x-debug") == "" {
 		t.Error("x-debug should survive a missing portal origin (INJECT-002)")
 	}
-	if !strings.HasPrefix(coldResp.Header.Get("x-api-feedback"), "npx api feedback ") {
+	if !strings.HasPrefix(coldResp.Header.Get("x-api-feedback"), "npx restless feedback ") {
 		t.Errorf("x-api-feedback should survive a missing portal origin (INJECT-006): %q",
 			coldResp.Header.Get("x-api-feedback"))
 	}
@@ -228,8 +228,8 @@ func TestInjectionAndRecoveryRoundTrip(t *testing.T) {
 		t.Errorf("x-log-url built on the ingest origin: %q", warmResp.Header.Get("x-log-url"))
 	}
 	// Both CLI headers name the same display id (INJECT-002).
-	id := strings.TrimPrefix(warmResp.Header.Get("x-debug"), "npx api debug ")
-	if got := warmResp.Header.Get("x-api-feedback"); got != "npx api feedback "+id {
+	id := strings.TrimPrefix(warmResp.Header.Get("x-debug"), "npx restless debug ")
+	if got := warmResp.Header.Get("x-api-feedback"); got != "npx restless feedback "+id {
 		t.Errorf("x-api-feedback = %q on a 4xx, want the x-debug id %q", got, id)
 	}
 	debug := warm["debug"].(map[string]any)
@@ -286,7 +286,7 @@ func TestInjectionHeadersOn2xxWithoutTouchingBody(t *testing.T) {
 	if resp.Header.Get("x-debug") == "" {
 		t.Error("no x-debug on a 2xx")
 	}
-	if !strings.HasPrefix(resp.Header.Get("x-api-feedback"), "npx api feedback ") {
+	if !strings.HasPrefix(resp.Header.Get("x-api-feedback"), "npx restless feedback ") {
 		t.Errorf("no x-api-feedback on a 2xx: %q", resp.Header.Get("x-api-feedback"))
 	}
 	if _, ok := out["debug"]; ok {
@@ -319,11 +319,11 @@ func TestInjectionHeadersOnStreamedResponse(t *testing.T) {
 	if string(body) != "data: 1\n\ndata: 2\n\n" {
 		t.Errorf("stream body = %q", body)
 	}
-	id := strings.TrimPrefix(resp.Header.Get("x-debug"), "npx api debug ")
+	id := strings.TrimPrefix(resp.Header.Get("x-debug"), "npx restless debug ")
 	if id == "" || id == resp.Header.Get("x-debug") {
 		t.Fatalf("no x-debug on a streamed response: %q", resp.Header.Get("x-debug"))
 	}
-	if got := resp.Header.Get("x-api-feedback"); got != "npx api feedback "+id {
+	if got := resp.Header.Get("x-api-feedback"); got != "npx restless feedback "+id {
 		t.Errorf("x-api-feedback = %q on a streamed response, want id %q", got, id)
 	}
 }

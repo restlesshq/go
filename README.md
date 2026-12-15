@@ -82,9 +82,10 @@ apart from a 404 on an endpoint that does not exist.
   nothing to redact are passed through untouched, so your payloads are not
   reserialized on the way out and large integers keep their precision.
 - **Error triage.** Every response gets an `x-log-url` header pointing at
-  the captured log, an `x-debug` header with the `npx api debug <id>`
-  command, and an `x-api-feedback` header with the `npx api feedback <id>`
-  command for filing feedback about that exact request. 4xx/5xx responses
+  the captured log, an `x-debug` header with the
+  `npx restless debug <id>` command, and an `x-api-feedback` header with
+  the `npx restless feedback <id>` command for filing feedback about that
+  exact request. 4xx/5xx responses
   also get a `debug` block in the JSON body. Browser callers can only read
   these headers if your API lists them in `Access-Control-Expose-Headers`.
   If someone attaches a "next steps" message to an error in the dashboard,
@@ -159,7 +160,7 @@ retried, because a resend would duplicate it.
 
 ## Conformance
 
-Implements version 1.4.0 of the Restless SDK Contract at level L2, verified
+Implements version 1.4.1 of the Restless SDK Contract at level L2, verified
 against the shared cross-language conformance vectors. See
 [CONFORMANCE.md](./CONFORMANCE.md).
 

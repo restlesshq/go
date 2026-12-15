@@ -1,7 +1,7 @@
 {
   "$generated": "GENERATED FILE - do not edit by hand. Inputs live in spec/cases.ts; run `npm run spec:vectors` to regenerate.",
   "$contract": "spec/CONTRACT.md",
-  "specVersion": "1.4.0",
+  "specVersion": "1.4.1",
   "cases": [
     {
       "id": "inject/2xx-headers-only",
@@ -17,8 +17,8 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": null
       },
@@ -36,8 +36,8 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": null
       }
@@ -56,12 +56,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "For the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/get-car-id.md"
         }
       },
@@ -81,12 +81,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "For the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/post-orders.md"
         }
       }
@@ -101,8 +101,8 @@
       },
       "expected": {
         "headers": {
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": null
       },
@@ -120,8 +120,8 @@
       },
       "expected": {
         "headers": {
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": null
       },
@@ -140,12 +140,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug TST-9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "For the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/unknown.md"
         }
       },
@@ -166,12 +166,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "Try another card.\n\nFor the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/post-charge.md"
         }
       },
@@ -190,12 +190,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "For the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/unknown.md"
         }
       }
@@ -214,12 +214,12 @@
       "expected": {
         "headers": {
           "x-log-url": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-debug": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "x-api-feedback": "npx api feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
+          "x-debug": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "x-api-feedback": "npx restless feedback 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f"
         },
         "debug": {
           "log": "https://acme.restlessdocs.com/logs/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
-          "cli": "npx api debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
+          "cli": "npx restless debug 9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f",
           "recovery": "For the accepted parameters and next steps, fetch https://acme.restlessdocs.com/p/9f18a0e2-1c3d-4b5a-8e7f-0a1b2c3d4e5f/get-x.md"
         }
       },
